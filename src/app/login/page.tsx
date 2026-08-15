@@ -162,13 +162,15 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <button onClick={fillDemo} className="btn-float mt-4 w-full text-center text-xs text-slate-400 hover:text-fuchsia-300">
-              Rellenar credenciales de demostración (admin@matrixtower.com · *240712)
-            </button>
-          </div>
+           <button onClick={fillDemo} className="btn-float mt-4 w-full text-center text-xs text-slate-400 hover:text-fuchsia-300">
+  Para soporte: programadorguille@gmail.com | Tel: 0412-803-59.07
+</button>
+<div className="mt-2 text-center text-[10px] text-slate-500">
+  © 2026 Matrix Tower - Todos los derechos reservados
+</div>
 
           <p className="mt-4 text-center text-xs text-slate-500">
-            🛡️ Blindaje de 6 lados activo · Acceso auditado · IA Zendaya vigilando
+            🛡️ Blindaje 100% seguro activo · Acceso auditado · IA Zendaya vigilando
           </p>
         </div>
       </div>
