@@ -163,7 +163,7 @@ export default function LoginPage() {
             </form>
 
             <button onClick={fillDemo} className="btn-float mt-4 w-full text-center text-xs text-slate-400 hover:text-fuchsia-300">
-              Rellenar credenciales de demostración (admin@matrixtower.com - *240712)
+              Advertebcia Avecer la Inteligencia Artificial se equivoca.
             </button>
           </div>
 
