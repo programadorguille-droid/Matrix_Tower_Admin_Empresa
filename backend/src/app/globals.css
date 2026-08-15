@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-brand-fuchsia: #ec4899;
+  --color-brand-blue: #3b82f6;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #e2e8f0;
+  background-color: #060914;
+  background-image:
+    radial-gradient(60rem 40rem at 12% -10%, rgba(236, 72, 153, 0.16), transparent 60%),
+    radial-gradient(55rem 40rem at 100% 0%, rgba(59, 130, 246, 0.18), transparent 55%),
+    radial-gradient(50rem 50rem at 50% 120%, rgba(34, 211, 238, 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ---------- Texto degradado fucsia -> azul ---------- */
+.gradient-text {
+  background: linear-gradient(100deg, #f472b6 0%, #ec4899 35%, #818cf8 70%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(100deg, #ec4899 0%, #8b5cf6 55%, #3b82f6 100%);
+}
+
+.bg-brand-gradient-soft {
+  background: linear-gradient(100deg, rgba(236, 72, 153, 0.18), rgba(59, 130, 246, 0.18));
+}
+
+/* ---------- Botones flotantes con movimiento dinámico ---------- */
+.btn-float {
+  position: relative;
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease,
+    background-color 0.2s ease;
+  will-change: transform;
+}
+.btn-float:hover {
+  transform: translateY(-4px) scale(1.03);
+  filter: brightness(1.08);
+}
+.btn-float:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.btn-glow {
+  box-shadow:
+    0 10px 30px -8px rgba(236, 72, 153, 0.55),
+    0 6px 24px -10px rgba(59, 130, 246, 0.55);
+}
+.btn-glow:hover {
+  box-shadow:
+    0 18px 44px -10px rgba(236, 72, 153, 0.7),
+    0 10px 34px -8px rgba(59, 130, 246, 0.7);
+}
+
+/* ---------- Tarjetas glass ---------- */
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.glass-strong {
+  background: linear-gradient(160deg, rgba(20, 26, 48, 0.9), rgba(10, 14, 28, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientMove 6s ease infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(236, 72, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
+  }
+}
+.animate-pulse-ring {
+  animation: pulseRing 2s infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.4s ease both;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spinSlow 8s linear infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.animate-blink {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+@keyframes typingDot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: typingDot 1.2s infinite ease-in-out;
+}
+
+/* ---------- Scrollbar ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(236, 72, 153, 0.5) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(rgba(236, 72, 153, 0.6), rgba(59, 130, 246, 0.6));
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
